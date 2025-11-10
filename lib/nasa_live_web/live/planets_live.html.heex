@@ -1,0 +1,161 @@
+<div class="space-y-6 mx-4 my-8">
+  <div>
+    <h1 class="text-4xl font-bold">Planets</h1>
+    <p class="mt-2 text-lg text-base-content/70">
+      Make your route to explore the planets in our solar system.
+    </p>
+  </div>
+
+  <div class="mt-8 flex gap-8 relative">
+    <div class="max-w-[30%]">
+      <p class="mt-2 text-lg text-base-content/70">
+        You can add planets to your route by clicking the + button. Also please define the mass of you load below.
+      </p>
+      <div class="mt-4">
+        <label class="label">
+          <span class="label-text">Equipment mass</span>
+        </label>
+        <form phx-change="update_mass" class="mt-2">
+          <.input name="mass" label="" type="text" value={@mass_input} class={input_class(@mass_error)} />
+        </form>
+        <p :if={@mass_error} class="mt-2 text-sm text-error">
+          {@mass_error}
+        </p>
+      </div>
+      <div class="mt-4 bg-base-200 rounded-lg p-4 shadow-xl">
+        <h2 class="card-title mb-4">Calculations</h2>
+        <div>
+          <label class="label">
+            <span class="label-text">Fuel Required</span>
+          </label>
+          <div class="mt-2 p-4 bg-base-100 rounded-lg">
+            <p class="text-lg font-semibold">
+              {format_fuel(@fuel)}
+            </p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="label">
+            <span class="label-text">Route</span>
+          </label>
+          <div class="mt-2 p-4 bg-base-100 rounded-lg">
+            <pre class="text-sm whitespace-pre-wrap"><code>{format_route(@route)}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fixed left-1/2 -translate-x-1/2">
+      <ul class="timeline timeline-vertical">
+        <li>
+          <div class="timeline-start timeline-box">{earth()}</div>
+          <div class="timeline-middle">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-b from-white to-blue-400"></div>
+          </div>
+          <hr />
+        </li>
+        <li :for={planet <- middle_planets(@timeline_planets)}>
+          <hr />
+          <div class="timeline-middle">
+            <div class={"w-16 h-16 rounded-full #{planet_circle_class(planet)}"}></div>
+          </div>
+          <div class="timeline-end timeline-box">
+            <div class="flex flex-row items-center gap-2">
+              <button phx-click="remove_planet" phx-value-planet={planet}
+                class="text-red-500 hover:text-red-700 text-sm cursor-pointer" title="Remove planet">
+                <span class="font-bold">−</span>
+              </button>
+              <div>{planet}</div>
+            </div>
+          </div>
+          <hr />
+        </li>
+        <li>
+          <hr />
+          <div class="timeline-middle">
+            <div
+              class="w-16 h-16 rounded-full bg-white border-2 border-dashed border-gray-500 flex items-center justify-center cursor-pointer hover:bg-gray-100"
+              phx-click="show_planet_select">
+              <span class="text-gray-500 font-bold text-lg">+</span>
+            </div>
+          </div>
+          <hr />
+        </li>
+        <li :if={@show_planet_select}>
+          <hr />
+          <div class="timeline-middle">
+            <div class="flex flex-col items-center gap-2 min-w-[200px]">
+              <form phx-submit="select_planet" class="flex flex-col gap-2 w-full">
+                <.input type="select" name="planet" label="Select Planet" value="" options={planet_options(@planets)}
+                  prompt="Choose a planet..." />
+                <div class="flex gap-2">
+                  <.button type="submit" variant="primary">Add</.button>
+                  <.button type="button" phx-click="cancel_select">Cancel</.button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <hr />
+        </li>
+        <li>
+          <hr />
+          <div class="timeline-start timeline-box">{earth()}</div>
+          <div class="timeline-middle">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-b from-blue-400 to-white"></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ml-auto grid grid-cols-1 gap-6 max-w-[30%]">
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Mercury</h2>
+          <p>The closest planet to the Sun</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Venus</h2>
+          <p>The hottest planet in our solar system</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Mars</h2>
+          <p>The Red Planet</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Jupiter</h2>
+          <p>The largest planet in our solar system</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Saturn</h2>
+          <p>Famous for its beautiful rings</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Uranus</h2>
+          <p>An ice giant planet</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+          <h2 class="card-title">Neptune</h2>
+          <p>The farthest planet from the Sun</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
